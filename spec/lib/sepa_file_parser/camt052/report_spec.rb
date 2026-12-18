@@ -69,4 +69,13 @@ RSpec.describe SepaFileParser::Camt052::Report do
     specify { expect(ex_tx.iban).to eq("CH3908704016075473007") }
   end
 
+  context 'with an interim booked balance (ITBD) instead of a closing balance' do
+    let(:camt)    { SepaFileParser::File.parse('spec/fixtures/camt052/valid_example_v8_interim_balance.xml') }
+    let(:ex_rpt)  { camt.reports[0] }
+
+    specify { expect(ex_rpt.opening_balance.amount).to eq(BigDecimal("5000.00")) }
+    specify { expect(ex_rpt.closing_balance).to be_kind_of(SepaFileParser::AccountBalance) }
+    specify { expect(ex_rpt.closing_balance.amount).to eq(BigDecimal("4897.00")) }
+    specify { expect(ex_rpt.closing_balance.date).to eq(Date.new(2025, 11, 5)) }
+  end
 end
