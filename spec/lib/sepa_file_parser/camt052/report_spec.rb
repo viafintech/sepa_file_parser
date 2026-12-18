@@ -55,4 +55,18 @@ RSpec.describe SepaFileParser::Camt052::Report do
 
     specify { expect(camt.xml_data).to_not be_nil }
   end
+
+  context 'version 4' do
+    let(:camt)    { SepaFileParser::File.parse('spec/fixtures/camt052/valid_example_v4.xml') }
+    let(:ex_rpt)  { camt.reports[0] }
+    let(:ex_tx)   { ex_rpt.entries[0].transactions[0] }
+
+    specify { expect(camt.reports).to all(be_kind_of(described_class)) }
+    specify { expect(ex_rpt.identification).to eq("R20251105101500-1") }
+    specify { expect(ex_rpt.opening_balance.amount).to eq(BigDecimal("5000.00")) }
+    specify { expect(ex_rpt.closing_balance.amount).to eq(BigDecimal("4897.00")) }
+    specify { expect(ex_tx.name).to eq("Beispiel Software GmbH") }
+    specify { expect(ex_tx.iban).to eq("CH3908704016075473007") }
+  end
+
 end
