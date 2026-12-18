@@ -1,3 +1,8 @@
+# Unreleased
+
+- Register the camt.052.001.04 namespace
+- Fall back to the interim booked balance (`ITBD`) for `Camt052::Report#closing_balance` when there is no `CLBD` balance, as in Swiss intraday reports
+
 # v0.12.1
 
 - Fix memoization of CounterValueAmount
