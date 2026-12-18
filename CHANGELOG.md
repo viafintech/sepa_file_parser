@@ -1,3 +1,7 @@
+# Unreleased
+
+- Register the camt.052.001.04 namespace
+
 # v0.12.1
 
 - Fix memoization of CounterValueAmount
