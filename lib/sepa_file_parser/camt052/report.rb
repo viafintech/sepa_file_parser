@@ -58,7 +58,10 @@ module SepaFileParser
 
       def closing_balance
         @closing_balance ||= begin
-          bal = xml_data.xpath('Bal/Tp//Cd[contains(text(), "CLBD")]').first.ancestors('Bal')
+          closingNode = xml_data.xpath('Bal/Tp//Cd[contains(text(), "CLBD")]').first ||
+                          xml_data.xpath('Bal/Tp//Cd[contains(text(), "ITBD")]').first
+
+          bal = closingNode.ancestors('Bal')
           date = bal.xpath('Dt/Dt/text()').text
           credit = bal.xpath('CdtDbtInd/text()').text == 'CRDT'
           currency = bal.xpath('Amt').attribute('Ccy').value
